@@ -1,0 +1,74 @@
+{% extends 'platos/base.html' %}
+{% block title %}Meseros — Restaurante NAP{% endblock %}
+{% block nav_meseros %}active fw-bold{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-3">
+  <div class="col">
+    <h2 class="fw-bold mb-0">
+      <i class="bi bi-people text-primary me-2"></i>Meseros
+    </h2>
+    <p class="text-muted small mb-0">Personal del restaurante</p>
+  </div>
+  <div class="col-auto">
+    <a href="/meseros/api/" target="_blank" class="btn btn-outline-primary btn-sm">
+      <i class="bi bi-code me-1"></i>API Serializer
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  {% for mesero in meseros %}
+  <div class="col-md-4 col-sm-6 mb-3">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="bg-primary text-white rounded-circle d-flex align-items-center
+                      justify-content-center me-3"
+               style="width:48px; height:48px; font-size:1.3rem; font-weight:700;">
+            {{ mesero.nombre|slice:":1"|upper }}
+          </div>
+          <div>
+            <h6 class="mb-0 fw-bold">{{ mesero.nombre }}</h6>
+            <small class="text-muted">ID: #{{ mesero.id }}</small>
+          </div>
+        </div>
+        <ul class="list-unstyled small mb-0">
+          <li class="mb-1">
+            <i class="bi bi-globe me-2 text-info"></i>
+            <strong>Nacionalidad:</strong> {{ mesero.nacionalidad|default:"—" }}
+          </li>
+          <li>
+            <i class="bi bi-calendar me-2 text-warning"></i>
+            <strong>Edad:</strong> {{ mesero.edad }} años
+          </li>
+        </ul>
+      </div>
+      <div class="card-footer bg-transparent border-0 pt-0">
+        <a href="/admin/meseros/meseros/{{ mesero.id }}/change/"
+           class="btn btn-outline-secondary btn-sm w-100">
+          <i class="bi bi-pencil me-1"></i>Editar (Admin)
+        </a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle me-2"></i>
+      No hay meseros registrados. Agrega desde el
+      <a href="/admin/meseros/meseros/add/" class="alert-link">panel admin</a>.
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card border-danger mt-3">
+  <div class="card-body py-2 px-3 small">
+    <i class="bi bi-shield-lock text-danger me-1"></i>
+    <strong>Pregunta e):</strong> El endpoint
+    <code>PUT /meseros/api/&lt;pk&gt;/editar/</code>
+    requiere Token en header: <code>Authorization: Token &lt;tu_token&gt;</code>
+  </div>
+</div>
+{% endblock %}

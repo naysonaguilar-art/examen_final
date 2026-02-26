@@ -1,0 +1,91 @@
+{% extends 'platos/base.html' %}
+{% block title %}Nuevo Plato — Restaurante NAP{% endblock %}
+{% block nav_platos %}active fw-bold{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card shadow">
+      <div class="card-header card-header-custom">
+        <h5 class="mb-0 fw-bold">
+          <i class="bi bi-plus-circle me-2"></i>Agregar Nuevo Plato al Menú
+          <span class="badge bg-success ms-2 small">VBC — Pregunta b)</span>
+        </h5>
+      </div>
+      <div class="card-body p-4">
+
+        {% if error %}
+        <div class="alert alert-danger py-2">
+          <i class="bi bi-exclamation-triangle me-1"></i>{{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post" action="/api/platos/nuevo/">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-card-text me-1 text-primary"></i>Nombre del plato
+              <span class="text-danger">*</span>
+            </label>
+            <input type="text" name="nombre" class="form-control"
+                   placeholder="ej: Ceviche Mixto, Lomo Saltado..." required>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-currency-dollar me-1 text-success"></i>Precio (S/)
+                <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text text-success fw-bold">S/</span>
+                <input type="number" name="precio" class="form-control"
+                       step="0.01" min="0" placeholder="0.00" required>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-tag me-1 text-info"></i>Categoría
+              </label>
+              <select name="categoria" class="form-select">
+                {% for val, label in categorias %}
+                  <option value="{{ val }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" name="disponible"
+                     id="disponible" checked>
+              <label class="form-check-label fw-semibold" for="disponible">
+                Disponible en carta
+              </label>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 justify-content-end">
+            <a href="/api/platos/" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left me-1"></i>Cancelar
+            </a>
+            <button type="submit" class="btn btn-success">
+              <i class="bi bi-check-circle me-1"></i>Guardar Plato
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Nota DRF -->
+    <div class="card border-info mt-3">
+      <div class="card-body py-2 px-3 small text-muted">
+        <i class="bi bi-info-circle text-info me-1"></i>
+        También puedes crear platos vía API:
+        <code>POST /platos/api/crear/</code> con body JSON.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
